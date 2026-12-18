@@ -53,10 +53,10 @@
 <script>
 // price: estimated total for the line, in AUD. listed: true if taken from a store listing.
 const DATA=[
- {title:'Measure at home first', kind:'measure', intro:'Take these with you. The design assumed the figures shown.', items:[
-   {id:'m-depth', name:'Inside depth between the top rails', note:'Assumed about 420 mm. The legs must fit inside it.'},
-   {id:'m-height', name:'Floor to top of the top rail', note:'Assumed 650 mm. This is the leg length.'},
-   {id:'m-tray', name:'Litter tray: left end of pen to far edge of tray', note:'Assumed 480 mm. The ramp foot lands at about 630 mm.'},
+ {title:'Measure at home first', kind:'measure', intro:'The first three are measured. Two left to check.', items:[
+   {id:'m-depth', name:'Inside depth between the top rails', note:'Measured 480 mm. Plenty of room for the legs.', def:'480'},
+   {id:'m-height', name:'Floor to top of the top rail', note:'Measured 605 mm. The legs are cut to this.', def:'605'},
+   {id:'m-tray', name:'Litter tray and water dispenser: left end of pen to far edge', note:'Measured 610 mm. The ramp foot lands at about 700 mm.', def:'610'},
    {id:'m-bay', name:'Width of the right-hand bay, post to post', note:'Assumed about 670 mm.'},
    {id:'m-panel', name:'Size of a spare wire lid panel', note:'To reuse as mesh. Skip if you have none.'}]},
  {title:'Sheet timber', intro:'Ask at the trade desk about cuts when you buy.', items:[
@@ -65,10 +65,10 @@ const DATA=[
    {id:'ply17', qty:1, name:'Plywood 17 or 18 mm, 1200 × 600', price:24.21, listed:true,
     note:'Cut into: 680 × 500 (floor). Cut the 450 × 260 corner out at home.'}]},
  {title:'Pine lengths', intro:'Untreated dressed pine only. Nothing labelled H2 or H3, nothing tinted blue or green, no MDF or chipboard.', items:[
-   {id:'p42', qty:2, name:'Pine 42 × 42, 1.8 m', price:46.14, listed:true, note:'Cut into: 4 legs at 650 (or your measured rail height)'},
+   {id:'p42', qty:2, name:'Pine 42 × 42, 1.8 m', price:46.14, listed:true, note:'Cut into: 4 legs at 605'},
    {id:'p30', qty:2, name:'Pine 30 × 30, 2.4 m', price:30, note:'Cut into: 4 posts at 450 · 2 rails at 680 · 2 rails at 500'},
-   {id:'p190', qty:1, name:'Pine 190 × 19, 1.8 m', price:25, note:'Cut into: ramp at 1325'},
-   {id:'p4219', qty:2, name:'Pine 42 × 19, 1.8 m', price:20, note:'Cut into: 2 ramp side rails at 1325 · lip at 450 from an offcut'}]},
+   {id:'p190', qty:1, name:'Pine 190 × 19, 1.8 m', price:25, note:'Cut into: ramp at 1245'},
+   {id:'p4219', qty:2, name:'Pine 42 × 19, 1.8 m', price:20, note:'Cut into: back ramp rail at 1245 · front ramp rail at 940 (stops 300 short of the foot so the bunny can step on from the side) · lip at 450 from an offcut'}]},
  {title:'Hardware', items:[
    {id:'brackets', qty:12, name:'Angle brackets, about 40 mm, zinc', price:20, note:'Two per leg, spares for the posts, one for the wall'},
    {id:'screw30', qty:1, name:'Timber screws 8 g × 30 mm, box of 100', price:10, note:'Panels into the pine'},
@@ -106,7 +106,7 @@ DATA.forEach(sec=>{
   sec.items.forEach(it=>{
     if(sec.kind==='measure'){
       const row=$('label','measure'); row.appendChild($('span',null,it.name+'<small>'+it.note+'</small>'));
-      const inp=$('input'); inp.inputMode='numeric'; inp.placeholder='mm'; inp.value=state[it.id]||''; inp.setAttribute('aria-label',it.name);
+      const inp=$('input'); inp.inputMode='numeric'; inp.placeholder='mm'; inp.value=state[it.id]||it.def||''; inp.setAttribute('aria-label',it.name);
       inp.oninput=()=>{state[it.id]=inp.value; save();}; row.appendChild(inp); s.appendChild(row); return;
     }
     const row=$('label','item'); const cb=$('input'); cb.type='checkbox'; cb.checked=!!state[it.id];
